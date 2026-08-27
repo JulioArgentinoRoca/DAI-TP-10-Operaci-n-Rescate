@@ -1,8 +1,8 @@
-const { users } = require("../data/db");
+const { users } = require("../data/db.js");
 
 function getProfile(req, res) {
   const user = users.find((u) => u.id === req.user.id);
-
+  
   if (!user) {
     return res.status(404).json({ message: "Usuario no encontrado" });
   }
