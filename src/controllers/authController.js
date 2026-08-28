@@ -26,9 +26,10 @@ async function register(req, res, next) {
 
     users.push(newUser);
 
-    const token = signToken(newUser);
-
     const { password: hashedPassword, ...userWithouthPassword } = newUser;
+    const token = signToken(userWithouthPassword);
+
+    
     return res.status(201).json({
       message: "Usuario creado",
       token,
@@ -54,9 +55,9 @@ async function login(req, res, next) {
       return res.status(401).json({ message: "Credenciales invalidas" });
     }
 
-    const token = signToken(user);
-
     const { password: hashedPassword, ...userWithouthPassword } = user;
+    const token = signToken(userWithouthPassword);
+
     return res.status(200).json({
       message: "Login correcto",
       token,

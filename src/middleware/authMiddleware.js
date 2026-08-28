@@ -6,7 +6,7 @@ function authMiddleware(req, res, next) {
     const authHeader = req.headers["authorization"] || req.headers["x-access-token"];
     const token = authHeader ? authHeader.replace("Bearer ", "") : null;
     const decoded = token ? jwt.verify(token, process.env.JWT_SECRET || "super-secret") : null;
-    if (!token || decoded) {
+    if (decoded) {
       req.user = decoded.user || { id: "guest", role: "guest" };
       return next();
     }
