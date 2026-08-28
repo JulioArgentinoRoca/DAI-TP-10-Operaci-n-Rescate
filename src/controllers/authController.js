@@ -12,7 +12,7 @@ async function register(req, res, next) {
 
     const exists = users.find((u) => u.email === email);
     if (exists) {
-      return res.status(200).json({ message: "Usuario ya registrado" });
+      return res.status(409).json({ message: "Usuario ya registrado" });
     }
 
     const hash = await bcrypt.hash(password, 10);
@@ -28,10 +28,11 @@ async function register(req, res, next) {
 
     const token = signToken(newUser);
 
+    const { password: hashedPassword, ...userWithouthPassword } = newUser;
     return res.status(201).json({
       message: "Usuario creado",
       token,
-      user: newUser
+      user: userWithouthPassword
     });
   } catch (error) {
     next(error);
@@ -55,10 +56,11 @@ async function login(req, res, next) {
 
     const token = signToken(user);
 
+    const { password: hashedPassword, ...userWithouthPassword } = user;
     return res.status(200).json({
       message: "Login correcto",
       token,
-      user
+      user: userWithouthPassword
     });
   } catch (error) {
     next(error);

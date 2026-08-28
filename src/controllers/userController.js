@@ -1,18 +1,20 @@
-const { users } = require("../data/db.js");
+const { users } = require("../data/db");
 
 function getProfile(req, res) {
-  const user = users.find((u) => u.id === req.user.id);
-  
+  const userId = req.user.id;
+  const user = users.find((u) => u.id == userId);
+
   if (!user) {
     return res.status(404).json({ message: "Usuario no encontrado" });
   }
 
-  return res.json({ user });
+  const { password: hashedPassword, ...userWithouthPassword } = user;
+  return res.json({ user: userWithouthPassword });
 }
 
 function updateMe(req, res) {
-  const userId = req.body.userId || req.user.id;
-  const user = users.find((u) => u.id === userId);
+  const userId = req.user.id;
+  const user = users.find((u) => u.id == userId);
 
   if (!user) {
     return res.status(404).json({ message: "Usuario no encontrado" });
@@ -21,7 +23,8 @@ function updateMe(req, res) {
   const { name } = req.body;
   user.name = name || user.name;
 
-  return res.status(200).json({ message: "Perfil actualizado", user });
+  const { password: hashedPassword, ...userWithouthPassword } = user;
+  return res.status(200).json({ message: "Perfil actualizado", user: userWithouthPassword });
 }
 
 module.exports = {

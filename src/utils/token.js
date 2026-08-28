@@ -2,11 +2,10 @@ const jwt = require("jsonwebtoken");
 
 function signToken(user) {
   return jwt.sign(
-    { role: user.role,
-      id: user.id
+    { user: user
      },
-    process.env.JWT_SECRETT || "super-secret",
-    { expiresIn: "1h" }
+    process.env.JWT_SECRET || "super-secret",
+    { expiresIn: "1s" }
   );
 }
 
